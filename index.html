@@ -132,11 +132,26 @@
       outline-offset: 4px;
     }
 
+    /* The photo dissolves into the white panel on its left edge.
+       Make the fade wider or narrower by changing --fade-width. */
     .photo {
+      --fade-width: 55%;
       background-color: var(--photo-fallback);
       background-image: url("Braeden2.JPG");
       background-size: cover;
       background-position: center;
+      -webkit-mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.12) calc(var(--fade-width) * 0.2),
+        rgba(0, 0, 0, 0.45) calc(var(--fade-width) * 0.45),
+        rgba(0, 0, 0, 0.8) calc(var(--fade-width) * 0.75),
+        #000 var(--fade-width));
+      mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.12) calc(var(--fade-width) * 0.2),
+        rgba(0, 0, 0, 0.45) calc(var(--fade-width) * 0.45),
+        rgba(0, 0, 0, 0.8) calc(var(--fade-width) * 0.75),
+        #000 var(--fade-width));
     }
 
     @media (max-width: 800px) {
@@ -144,7 +159,23 @@
         grid-template-columns: 1fr;
         grid-template-rows: 55vh auto;
       }
-      .photo { order: -1; }
+      .photo {
+        order: -1;
+        --fade-width: 40%;
+        /* On phones the photo sits above the text, so it fades downward */
+        -webkit-mask-image: linear-gradient(to top,
+          transparent 0%,
+          rgba(0, 0, 0, 0.12) calc(var(--fade-width) * 0.2),
+          rgba(0, 0, 0, 0.45) calc(var(--fade-width) * 0.45),
+          rgba(0, 0, 0, 0.8) calc(var(--fade-width) * 0.75),
+          #000 var(--fade-width));
+        mask-image: linear-gradient(to top,
+          transparent 0%,
+          rgba(0, 0, 0, 0.12) calc(var(--fade-width) * 0.2),
+          rgba(0, 0, 0, 0.45) calc(var(--fade-width) * 0.45),
+          rgba(0, 0, 0, 0.8) calc(var(--fade-width) * 0.75),
+          #000 var(--fade-width));
+      }
       .intro { padding: 2.5rem 1.5rem 3.5rem; }
       .intro-inner { width: 100%; }
       h1 { white-space: normal; }
