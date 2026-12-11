@@ -75,12 +75,15 @@
 
     /* ---------- Split layout ---------- */
     .page {
+      position: relative;
       flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
 
     .intro {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -90,11 +93,19 @@
     }
 
     /* This wrapper shrinks to the width of the name... */
+    /* Semi-transparent box that sets the text apart from the photo.
+       Change the last number in rgba() to make it more or less see-through. */
     .intro-inner {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: clamp(1.25rem, 3vh, 2rem);
+      padding: clamp(1.75rem, 3vw, 3.25rem);
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
     }
 
     h1 {
@@ -135,26 +146,16 @@
       outline-offset: 4px;
     }
 
-    /* The photo dissolves into the white panel on its left edge.
-       Make the fade wider or narrower by changing --fade-width. */
+    /* The photo spans the full width of the page, behind the text.
+       To move the part of the photo that stays in view, change background-position. */
     .photo {
-      --fade-width: 40%;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
       background-color: var(--photo-fallback);
       background-image: url("Braeden2.JPG");
       background-size: cover;
       background-position: center;
-      -webkit-mask-image: linear-gradient(to right,
-        transparent 0%,
-        rgba(0, 0, 0, 0.12) calc(var(--fade-width) * 0.2),
-        rgba(0, 0, 0, 0.45) calc(var(--fade-width) * 0.45),
-        rgba(0, 0, 0, 0.8) calc(var(--fade-width) * 0.75),
-        #000 var(--fade-width));
-      mask-image: linear-gradient(to right,
-        transparent 0%,
-        rgba(0, 0, 0, 0.12) calc(var(--fade-width) * 0.2),
-        rgba(0, 0, 0, 0.45) calc(var(--fade-width) * 0.45),
-        rgba(0, 0, 0, 0.8) calc(var(--fade-width) * 0.75),
-        #000 var(--fade-width));
     }
 
     @media (max-width: 800px) {
@@ -163,6 +164,8 @@
         grid-template-rows: 55vh auto;
       }
       .photo {
+        position: relative;
+        inset: auto;
         order: -1;
         --fade-width: 40%;
         /* On phones the photo sits above the text, so it fades downward */
@@ -180,7 +183,14 @@
           #000 var(--fade-width));
       }
       .intro { padding: 2.5rem 1.5rem 3.5rem; }
-      .intro-inner { width: 100%; }
+      .intro-inner {
+        width: 100%;
+        padding: 0;
+        background: none;
+        border: 0;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
       h1 { white-space: normal; }
       .details {
         width: auto;
