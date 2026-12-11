@@ -11,7 +11,7 @@
   <style>
     :root {
       --ink: #ffffff;
-      --ink-soft: #c4c4c4;
+      --ink-soft: #ffffff;
       --ink-muted: #a3a3a3;
       --paper: #000000;
       --photo-fallback: #6b7358;
@@ -108,12 +108,14 @@
     }
 
     .subtitle {
-      margin: 0;
+      /* Extra space between the name and this line */
+      margin: clamp(1rem, 3vh, 2rem) 0 0;
       font-weight: 400;
-      font-size: clamp(0.8rem, 1vw, 1rem);
-      letter-spacing: 0.16em;
+      font-size: clamp(1rem, 1.2vw, 1.25rem);
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      text-wrap: balance;
+      color: var(--ink);
     }
 
     /* ...and the paragraph is made exactly that wide */
