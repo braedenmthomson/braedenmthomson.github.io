@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Braeden Thomson</title>
-  <meta name="description" content="Personal website of Braeden Thomson.">
+  <meta name="description" content="Personal website of Braeden Thomson: behavioural and molecular ecology, oxidative stress, and life-history trade-offs in wild birds.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
     :root {
       --ink: #1a1a1a;
       --ink-soft: #555;
-      --ink-muted: #9a9a9a;
+      --ink-muted: #8a8a8a;
       --paper: #ffffff;
       --photo-fallback: #6b7358;
     }
@@ -93,7 +93,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(2rem, 6vh, 4rem);
+      gap: clamp(1.25rem, 3vh, 2rem);
     }
 
     h1 {
@@ -106,19 +106,20 @@
       white-space: nowrap;
     }
 
-    subtitle {
-  margin: 0;
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2vw, 2rem); /* Increased from 0.85rem, 1.05vw, 1.05rem */
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
+    .subtitle {
+      margin: 0;
+      font-weight: 400;
+      font-size: clamp(0.8rem, 1vw, 1rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
 
     /* ...and the paragraph is made exactly that wide */
     .details {
       width: 0;
       min-width: 100%;
+      margin-top: clamp(0.75rem, 3vh, 2rem);
       font-size: clamp(1rem, 1.2vw, 1.25rem);
       line-height: 1.6;
       color: var(--ink-soft);
@@ -167,18 +168,11 @@
 
   <main class="page">
     <section class="intro">
-<div class="intro-inner">
-  <div class="title-group">
-    <h1>Braeden Thomson</h1>
-    <p class="subtitle">Behavioural and Molecular Ecology</p>
-  </div>
-  <div class="details">
-    <p>I research how investments in reproduction, growth,
-      and migration come at a cost to cellular oxidative stress in wild birds. By combining field studies with physiological assays,
-      I aim to uncover the proximate mechanisms that constrain survival and reproductive success in wild
-      populations.</p>
-  </div>
-</div>
+      <div class="intro-inner">
+        <h1>Braeden Thomson</h1>
+        <p class="subtitle">Behavioural and Molecular Ecology</p>
+        <div class="details">
+          <p>I research how investments in reproduction, growth, and migration come at a cost to cellular oxidative stress in wild birds. By combining field studies with physiological assays, I aim to uncover the proximate mechanisms that constrain survival and reproductive success in wild populations.</p>
         </div>
       </div>
     </section>
@@ -186,4 +180,3 @@
   </main>
 </body>
 </html>
-
