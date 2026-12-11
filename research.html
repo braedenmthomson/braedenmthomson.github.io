@@ -7,14 +7,13 @@
   <meta name="description" content="Research projects by Braeden Thomson.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #1a1a1a;
-      --ink-muted: #9a9a9a;
-      --paper: #ffffff;
-      --tile-fallback: #d9dccf;
-      --sidebar-width: 26%;
+      --ink: #ffffff;
+      --ink-muted: #a3a3a3;
+      --paper: #000000;
+      --tile-fallback: #1c1c1c;
     }
 
     * { box-sizing: border-box; }
@@ -22,59 +21,14 @@
     html, body { margin: 0; }
 
     body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
       color: var(--ink);
       background: var(--paper);
       -webkit-font-smoothing: antialiased;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: var(--sidebar-width) 1fr;
-    }
-
-    /* ---------- Left navigation ---------- */
-    .sidebar {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: grid;
-      grid-template-rows: repeat(4, 1fr);
-      align-items: center;
-      justify-items: center;
-      text-align: center;
-      padding: 0 1rem;
-    }
-
-    .site-name {
-      font-weight: 300;
-      font-size: clamp(1.1rem, 1.8vw, 1.9rem);
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .sidebar nav { display: contents; }
-
-    .sidebar nav a {
-      font-weight: 700;
-      font-size: clamp(0.85rem, 1.2vw, 1.2rem);
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .sidebar nav a:hover,
-    .sidebar nav a:focus-visible {
-      color: var(--ink-muted);
-    }
-
-    /* The page you are currently on is greyed out */
-    .sidebar nav a[aria-current="page"] {
-      color: var(--ink-muted);
     }
 
     a:focus-visible {
@@ -82,16 +36,66 @@
       outline-offset: 4px;
     }
 
+    /* ---------- Top banner (same as the home page) ---------- */
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      padding: 1.5rem clamp(2rem, 6vw, 6rem);
+      background: var(--paper);
+    }
+
+    .site-name {
+      font-weight: 300;
+      font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .banner nav {
+      display: flex;
+      gap: clamp(1.25rem, 3vw, 3rem);
+    }
+
+    .banner nav a {
+      padding-bottom: 3px;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 1.05vw, 1.05rem);
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease;
+    }
+
+    .banner nav a:hover,
+    .banner nav a:focus-visible {
+      color: var(--ink-muted);
+    }
+
+    /* Underline marks the page you are on */
+    .banner nav a[aria-current="page"] {
+      border-bottom-color: var(--ink);
+    }
+
     /* ---------- Photo grid ---------- */
     .grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+      gap: clamp(0.75rem, 1.5vw, 1.5rem);
+      padding: clamp(0.75rem, 2vw, 2rem) clamp(2rem, 6vw, 6rem) clamp(2.5rem, 6vw, 5rem);
     }
 
     .tile {
       position: relative;
       display: block;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--tile-fallback);
     }
@@ -101,6 +105,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .tile:hover img,
+    .tile:focus-visible img {
+      transform: scale(1.03);
     }
 
     /* Project title appears on hover or keyboard focus */
@@ -110,8 +120,8 @@
       padding: 2.5rem 1.25rem 1.25rem;
       color: #fff;
       font-weight: 400;
-      font-size: clamp(1rem, 1.4vw, 1.4rem);
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+      font-size: clamp(1rem, 1.3vw, 1.3rem);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
       opacity: 0;
       transition: opacity 0.25s ease;
     }
@@ -123,30 +133,16 @@
 
     .tile:focus-visible {
       outline-offset: -4px;
-      outline-color: #fff;
     }
 
     /* ---------- Mobile ---------- */
     @media (max-width: 800px) {
-      .layout { grid-template-columns: 1fr; }
-
-      .sidebar {
-        position: static;
-        height: auto;
-        grid-template-rows: none;
-        grid-template-columns: repeat(3, auto);
-        grid-auto-flow: row;
-        gap: 1.25rem 2rem;
-        justify-content: center;
-        padding: 2rem 1rem;
-      }
-
-      .site-name { grid-column: 1 / -1; }
-      .sidebar nav { display: contents; }
+      .banner { padding: 1.25rem 1.5rem; }
+      .grid { padding: 0.75rem 1.5rem 2.5rem; }
     }
 
     @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
+      /* No hover on phones, so titles are always visible */
       .tile .caption { opacity: 1; }
     }
 
@@ -156,44 +152,42 @@
   </style>
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <a class="site-name" href="index.html">Braeden Thomson</a>
-      <nav aria-label="Main">
-        <a href="research.html" aria-current="page">Research</a>
-        <a href="writing.html">Writing</a>
-        <a href="photography.html">Photography</a>
-      </nav>
-    </aside>
+  <header class="banner">
+    <a class="site-name" href="index.html">Braeden Thomson</a>
+    <nav aria-label="Main">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="writing.html">Writing</a>
+      <a href="photography.html">Photography</a>
+    </nav>
+  </header>
 
-    <main class="grid">
-      <!--
-        To add a project: copy one <a class="tile"> block, then change:
-        1. href       -> the project's page (e.g. project-5.html)
-        2. img src    -> the photo file (e.g. project-5.jpg)
-        3. alt text   -> a short description of the photo
-        4. caption    -> the project title shown on hover
-      -->
-      <a class="tile" href="project-1.html">
-        <img src="project-1.jpg" alt="Photo for Project One" loading="lazy">
-        <span class="caption">Project One</span>
-      </a>
+  <main class="grid">
+    <!--
+      To add a project: copy one <a class="tile"> block, then change:
+      1. href       -> the project's page (e.g. project-5.html)
+      2. img src    -> the photo file (e.g. project-5.jpg)
+      3. alt text   -> a short description of the photo
+      4. caption    -> the project title shown on hover
+    -->
+    <a class="tile" href="project-1.html">
+      <img src="project-1.jpg" alt="Photo for Project One" loading="lazy">
+      <span class="caption">Project One</span>
+    </a>
 
-      <a class="tile" href="project-2.html">
-        <img src="project-2.jpg" alt="Photo for Project Two" loading="lazy">
-        <span class="caption">Project Two</span>
-      </a>
+    <a class="tile" href="project-2.html">
+      <img src="project-2.jpg" alt="Photo for Project Two" loading="lazy">
+      <span class="caption">Project Two</span>
+    </a>
 
-      <a class="tile" href="project-3.html">
-        <img src="project-3.jpg" alt="Photo for Project Three" loading="lazy">
-        <span class="caption">Project Three</span>
-      </a>
+    <a class="tile" href="project-3.html">
+      <img src="project-3.jpg" alt="Photo for Project Three" loading="lazy">
+      <span class="caption">Project Three</span>
+    </a>
 
-      <a class="tile" href="project-4.html">
-        <img src="project-4.jpg" alt="Photo for Project Four" loading="lazy">
-        <span class="caption">Project Four</span>
-      </a>
-    </main>
-  </div>
+    <a class="tile" href="project-4.html">
+      <img src="project-4.jpg" alt="Photo for Project Four" loading="lazy">
+      <span class="caption">Project Four</span>
+    </a>
+  </main>
 </body>
 </html>
