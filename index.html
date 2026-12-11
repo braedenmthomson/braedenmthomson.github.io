@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name</title>
+  <meta name="description" content="Personal website of Your Name.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --ink-soft: #555;
+      --paper: #ffffff;
+      --photo-fallback: #6b7358;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+
+    body {
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    .intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      gap: clamp(2.5rem, 8vh, 5.5rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 300;
+      font-size: clamp(2rem, 3.4vw, 3.4rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .tagline {
+      margin: 0;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2vw, 2rem);
+    }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      font-size: clamp(1rem, 1.35vw, 1.4rem);
+      color: var(--ink-soft);
+    }
+
+    .details p { margin: 0; }
+
+    .details a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .details a:hover,
+    .details a:focus-visible {
+      border-bottom-color: currentColor;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Put your photo next to this file and name it photo.jpg */
+    .photo {
+      background-color: var(--photo-fallback);
+      background-image: url("photo.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    @media (max-width: 800px) {
+      .page {
+        grid-template-columns: 1fr;
+        grid-template-rows: 55vh auto;
+      }
+      .photo { order: -1; }
+      .intro { padding: 3rem 1.5rem 4rem; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <h1>Your Name</h1>
+      <p class="tagline">your, three, interests</p>
+      <div class="details">
+        <p><a href="mailto:you@example.com">you@example.com</a></p>
+        <p>your/pronouns</p>
+        <p>City, State</p>
+      </div>
+    </section>
+    <div class="photo" role="img" aria-label="Portrait of Your Name"></div>
+  </main>
+</body>
+</html>
