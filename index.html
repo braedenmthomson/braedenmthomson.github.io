@@ -14,22 +14,37 @@
       --ink-soft: #ffffff;
       --ink-muted: #a3a3a3;
       --paper: #000000;
+      --line: rgba(255, 255, 255, 0.2);
       --photo-fallback: #6b7358;
     }
 
     * { box-sizing: border-box; }
 
-    html, body { margin: 0; }
+    html {
+      margin: 0;
+      scroll-behavior: smooth;
+    }
 
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0;
       font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
       font-weight: 300;
       color: var(--ink);
       background: var(--paper);
       -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* ---------- First screen: banner + photo fill the window ---------- */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* ---------- Top banner ---------- */
@@ -89,7 +104,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 3rem 2rem;
+      padding: 3rem 2rem 5rem;
     }
 
     /* This wrapper shrinks to the width of the name... */
@@ -141,11 +156,6 @@
 
     .details p { margin: 0; }
 
-    a:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 4px;
-    }
-
     /* The photo spans the full width of the page, behind the text.
        To move the part of the photo that stays in view, change background-position. */
     .photo {
@@ -158,6 +168,78 @@
       background-position: center;
     }
 
+    /* Small "About" cue at the bottom of the first screen */
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 2;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+      transition: color 0.2s ease;
+    }
+
+    .scroll-cue svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+    }
+
+    .scroll-cue:hover,
+    .scroll-cue:focus-visible {
+      color: var(--ink-muted);
+    }
+
+    /* ---------- About Me ---------- */
+    .about {
+      padding: clamp(4rem, 10vw, 9rem) clamp(2rem, 6vw, 6rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(2rem, 6vw, 6rem);
+      max-width: 80rem;
+      margin: 0 auto;
+    }
+
+    .about h2 {
+      margin: 0;
+      font-weight: 300;
+      font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .about-text {
+      max-width: 40rem;
+    }
+
+    .about-text p {
+      margin: 0 0 1.5rem;
+      font-size: clamp(1rem, 1.2vw, 1.25rem);
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    /* ---------- Mobile ---------- */
     @media (max-width: 800px) {
       .page {
         grid-template-columns: 1fr;
@@ -197,30 +279,59 @@
         min-width: 0;
         max-width: 30rem;
       }
+
+      /* The text already sits right under the photo, so the cue is not needed */
+      .scroll-cue { display: none; }
+
+      .about { padding: 3.5rem 1.5rem 4.5rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="banner">
-    <a class="site-name" href="index.html" aria-current="page">Braeden Thomson</a>
-    <nav aria-label="Main">
-      <a href="research.html">Research</a>
-      <a href="writing.html">Writing</a>
-      <a href="photography.html">Photography</a>
-    </nav>
-  </header>
+  <div class="hero">
+    <header class="banner">
+      <a class="site-name" href="index.html" aria-current="page">Braeden Thomson</a>
+      <nav aria-label="Main">
+        <a href="research.html">Research</a>
+        <a href="writing.html">Writing</a>
+        <a href="photography.html">Photography</a>
+      </nav>
+    </header>
 
-  <main class="page">
-    <section class="intro">
-      <div class="intro-inner">
-        <h1>Braeden Thomson</h1>
-        <p class="subtitle">Behavioural and Molecular Ecology</p>
-        <div class="details">
-          <p>I research how investments in reproduction, growth, and migration come at a cost to cellular oxidative stress in wild birds, especially in the context of global climate change. By combining field studies with physiological assays, I aim to uncover the proximate mechanisms that constrain survival and reproductive success in wild populations.</p>
+    <main class="page">
+      <section class="intro">
+        <div class="intro-inner">
+          <h1>Braeden Thomson</h1>
+          <p class="subtitle">Behavioural and Molecular Ecology</p>
+          <div class="details">
+            <p>I research how investments in reproduction, growth, and migration come at a cost to cellular oxidative stress in wild birds, especially in the context of global climate change. By combining field studies with physiological assays, I aim to uncover the proximate mechanisms that constrain survival and reproductive success in wild populations.</p>
+          </div>
         </div>
+      </section>
+      <div class="photo" role="img" aria-label="Portrait of Braeden Thomson"></div>
+
+      <a class="scroll-cue" href="#about">
+        About
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </a>
+    </main>
+  </div>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-inner">
+      <h2 id="about-title">About Me</h2>
+      <div class="about-text">
+        <p>I am an ecophysiologist interested in how wild birds balance the costs of reproduction, growth, and migration against the cellular damage caused by oxidative stress. My work pairs fieldwork with laboratory assays to understand what limits survival and reproductive success, particularly as climate change reshapes the conditions birds live in.</p>
+        <p>Replace this paragraph with a few sentences about your background: where you studied, where you work now, and what first drew you to birds.</p>
+        <p>Replace this paragraph with something personal, such as what you do outside of research, or what you are working on next.</p>
       </div>
-    </section>
-    <div class="photo" role="img" aria-label="Portrait of Braeden Thomson"></div>
-  </main>
+    </div>
+  </section>
 </body>
 </html>
