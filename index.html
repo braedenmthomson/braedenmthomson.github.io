@@ -99,6 +99,8 @@
     .intro {
       position: relative;
       z-index: 1;
+      /* Column 2 = right half of the screen. Use 1 for the left half. */
+      grid-column: 2;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -264,7 +266,7 @@
           rgba(0, 0, 0, 0.8) calc(var(--fade-width) * 0.75),
           #000 var(--fade-width));
       }
-      .intro { padding: 2.5rem 1.5rem 3.5rem; }
+      .intro { grid-column: 1; padding: 2.5rem 1.5rem 3.5rem; }
       .intro-inner {
         width: 100%;
         padding: 0;
