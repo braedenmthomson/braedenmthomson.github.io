@@ -241,6 +241,63 @@
 
     .about-text p:last-child { margin-bottom: 0; }
 
+    /* Contact details and buttons under the About Me heading */
+    .about-side {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.25rem, 2vw, 2rem);
+    }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 0;
+      font-style: normal;
+      font-size: clamp(1rem, 1.1vw, 1.15rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+      overflow-wrap: anywhere;
+    }
+
+    .about-details p { margin: 0; }
+
+    .about-details a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 0.2s ease;
+    }
+
+    .about-details a:hover,
+    .about-details a:focus-visible {
+      border-bottom-color: var(--ink);
+    }
+
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
     /* ---------- Mobile ---------- */
     @media (max-width: 800px) {
       .page {
@@ -328,11 +385,22 @@
 
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="about-inner">
-      <h2 id="about-title">About Me</h2>
+      <div class="about-side">
+        <h2 id="about-title">About Me</h2>
+        <address class="about-details">
+          <p><a href="mailto:braeden.thomson@gmail.com">braeden.thomson@gmail.com</a></p>
+          <p>Melbourne, VIC</p>
+        </address>
+        <div class="about-links">
+          <!-- Replace the two web addresses below with your own profile links -->
+          <a class="btn" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://ebird.org/profile/your-profile-id" target="_blank" rel="noopener noreferrer">eBird</a>
+        </div>
+      </div>
       <div class="about-text">
         <p>I am an early career researcher interested in how wild birds balance the costs of reproduction, growth, and migration against the cellular damage caused by oxidative stress. My work pairs fieldwork 
           with laboratory assays to understand what limits survival and reproductive success, particularly as climate change reshapes the conditions birds live in.</p>
-        <p>I received my B.S. in Earth and Atmospheric Sciences and Environmental Biology from Cornell University. Early on, I became involved in avian field research at Hubbard Brook
+        <p>I received my B.S. in Earth and Atmospheric Sciences and Environmental Biology from Cornell University. Early on, I became involved in aviann field research at Hubbard Brook
         Experimental Forest, NH, where I researched the oxidative costs of breeding in the migratory black-throated blue warbler. Following my time at Cornell, I contributed to research on the Island 
         scrub-jay and Kirtland's warbler with the Smithsonian Migratory Bird Center.</p>
         <p>My current PhD research focuses on the Purple-crowned fairy-wren, an endangered songbird of the Australian monsoonal tropics. I am investigating the environmental and genetic drivers of 
