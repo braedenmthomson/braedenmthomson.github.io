@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Braeden Thomson</title>
+  <meta name="description" content="Research projects by Braeden Thomson.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #ffffff;
+      --ink-muted: #a3a3a3;
+      --paper: #000000;
+      --tile-fallback: #1c1c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* ---------- Top banner (same as the home page) ---------- */
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      padding: 1.5rem clamp(2rem, 6vw, 6rem);
+      background: var(--paper);
+    }
+
+    .site-name {
+      font-weight: 300;
+      font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .banner nav {
+      display: flex;
+      gap: clamp(1.25rem, 3vw, 3rem);
+    }
+
+    .banner nav a {
+      padding-bottom: 3px;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 1.05vw, 1.05rem);
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease;
+    }
+
+    .banner nav a:hover,
+    .banner nav a:focus-visible {
+      color: var(--ink-muted);
+    }
+
+    /* Underline marks the page you are on */
+    .banner nav a[aria-current="page"] {
+      border-bottom-color: var(--ink);
+    }
+
+    /* ---------- Photo grid ---------- */
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+      gap: clamp(0.75rem, 1.5vw, 1.5rem);
+      padding: clamp(0.75rem, 2vw, 2rem) clamp(2rem, 6vw, 6rem) clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--tile-fallback);
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .tile:hover img,
+    .tile:focus-visible img {
+      transform: scale(1.03);
+    }
+
+    /* Project title appears on hover or keyboard focus */
+    .tile .caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 2.5rem 1.25rem 1.25rem;
+      color: #fff;
+      font-weight: 400;
+      font-size: clamp(1rem, 1.3vw, 1.3rem);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .tile:hover .caption,
+    .tile:focus-visible .caption {
+      opacity: 1;
+    }
+
+    .tile:focus-visible {
+      outline-offset: -4px;
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 800px) {
+      .banner { padding: 1.25rem 1.5rem; }
+      .grid { padding: 0.75rem 1.5rem 2.5rem; }
+    }
+
+    @media (max-width: 560px) {
+      /* No hover on phones, so titles are always visible */
+      .tile .caption { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner">
+    <a class="site-name" href="index.html">Braeden Thomson</a>
+    <nav aria-label="Main">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="writing.html">Writing</a>
+      <a href="photography.html">Photography</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <!--
+      To add a project: copy one <a class="tile"> block, then change:
+      1. href       -> the project's page (e.g. project-5.html)
+      2. img src    -> the photo file (e.g. project-5.jpg)
+      3. alt text   -> a short description of the photo
+      4. caption    -> the project title shown on hover
+    -->
+    <a class="tile" href="project-1.html">
+      <img src="PCFW.jpeg" alt="Photo for Project One" loading="lazy">
+      <span class="caption">Project One</span>
+    </a>
+
+    <a class="tile" href="project-2.html">
+      <img src="project-2.jpg" alt="Photo for Project Two" loading="lazy">
+      <span class="caption">Project Two</span>
+    </a>
+
+    <a class="tile" href="project-3.html">
+      <img src="project-3.jpg" alt="Photo for Project Three" loading="lazy">
+      <span class="caption">Project Three</span>
+    </a>
+
+    <a class="tile" href="project-4.html">
+      <img src="project-4.jpg" alt="Photo for Project Four" loading="lazy">
+      <span class="caption">Project Four</span>
+    </a>
+  </main>
+</body>
+</html>
