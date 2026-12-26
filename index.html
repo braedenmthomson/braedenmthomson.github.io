@@ -302,6 +302,18 @@
       color: var(--paper);
     }
 
+    /* Portrait under the contact buttons */
+    .portrait {
+      display: block;
+      width: 100%;
+      max-width: 22rem;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      /* To change which part of the photo stays in view, edit object-position (e.g. center top) */
+      object-position: center;
+      background: #1c1c1c;
+    }
+
     /* ---------- Mobile ---------- */
     @media (max-width: 800px) {
       .page {
@@ -348,6 +360,7 @@
 
       .about { padding: 1.75rem 1.5rem 4.5rem; }
       .about-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .portrait { max-width: 16rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -391,6 +404,7 @@
     <div class="about-inner">
       <div class="about-side">
         <h2 id="about-title">About Me</h2>
+        <img class="portrait" src="Portrait.jpeg" alt="Portrait of Braeden Thomson" loading="lazy">
         <address class="about-details">
           <p><a href="mailto:braeden.thomson@gmail.com">braeden.thomson@gmail.com</a></p>
           <p>Melbourne, VIC</p>
