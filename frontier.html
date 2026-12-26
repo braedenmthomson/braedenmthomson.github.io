@@ -121,18 +121,20 @@
       color: var(--ink-muted);
     }
 
-    /* ---------- Photos: keep each photo's own shape ---------- */
+    /* ---------- Photos: rows that fill the full width, each photo keeps its own shape ---------- */
     .photos {
+      --photo-gap: clamp(0.75rem, 1.5vw, 1.5rem);
       flex: 1;
-      columns: 3 20rem;
-      column-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: var(--photo-gap);
       padding: 0 clamp(2rem, 6vw, 6rem) clamp(2.5rem, 6vw, 5rem);
     }
 
     .photos a {
       display: block;
-      margin: 0 0 clamp(0.75rem, 1.5vw, 1.5rem);
-      break-inside: avoid;
+      flex: 1 1 20rem;
       background: var(--tile-fallback);
     }
 
@@ -141,6 +143,11 @@
       width: 100%;
       height: auto;
     }
+
+    /* The script near the bottom of the page sizes each photo so every row,
+       including the last, ends flush with the right edge */
+    .photos a.sized { flex: none; }
+    .photos a.sized img { height: 100%; object-fit: cover; }
 
     /* ---------- Photo viewer (opens when you click a photo) ---------- */
     .photos a { cursor: zoom-in; }
@@ -283,21 +290,116 @@
       2. src   -> the same photo file
       3. alt   -> a short description (e.g. "Kirtland's warbler on a jack pine")
       Tip: resize photos to about 2000 px on the long edge before uploading so the page loads quickly.
+      The rows rearrange themselves, so you can add or remove photos freely.
     -->
-    <a href="frontier1.jpeg"><img src="frontier1.jpeg" alt="Description of photo 1" loading="lazy"></a>
-    <a href="frontier2.jpeg"><img src="frontier2.jpeg" alt="Description of photo 2" loading="lazy"></a>
-    <a href="frontier3.jpg"><img src="frontier3.jpg" alt="Description of photo 3" loading="lazy"></a>
-    <a href="frontier4.jpeg"><img src="frontier4.jpeg" alt="Description of photo 4" loading="lazy"></a>
-    <a href="frontier5.jpeg"><img src="frontier5.jpeg" alt="Description of photo 5" loading="lazy"></a>
-    <a href="frontier6.jpeg"><img src="frontier6.jpeg" alt="Description of photo 6" loading="lazy"></a>
-    <a href="frontier7.jpeg"><img src="frontier7.jpeg" alt="Description of photo 6" loading="lazy"></a>
-    <a href="frontier8.jpeg"><img src="frontier8.jpeg" alt="Description of photo 6" loading="lazy"></a>
-    <a href="frontier9.jpeg"><img src="frontier9.jpeg" alt="Description of photo 6" loading="lazy"></a>
-    <a href="frontier10.jpeg"><img src="frontier10.jpeg" alt="Description of photo 6" loading="lazy"></a>
-    <a href="frontier11.jpeg"><img src="frontier11.jpeg" alt="Description of photo 6" loading="lazy"></a>
-     <a href="frontier12.jpeg"><img src="frontier12.jpeg" alt="Description of photo 6" loading="lazy"></a>
-     <a href="frontier13.jpeg"><img src="frontier13.jpeg" alt="Description of photo 6" loading="lazy"></a>
+    <a href="frontier1.jpeg"><img src="frontier1.jpeg" alt="Description of photo 1"></a>
+    <a href="frontier2.jpeg"><img src="frontier2.jpeg" alt="Description of photo 2"></a>
+    <a href="frontier3.jpg"><img src="frontier3.jpg" alt="Description of photo 3"></a>
+    <a href="frontier4.jpeg"><img src="frontier4.jpeg" alt="Description of photo 4"></a>
+    <a href="frontier5.jpeg"><img src="frontier5.jpeg" alt="Description of photo 5"></a>
+    <a href="frontier6.jpeg"><img src="frontier6.jpeg" alt="Description of photo 6"></a>
+    <a href="frontier7.jpeg"><img src="frontier7.jpeg" alt="Description of photo 6"></a>
+    <a href="frontier8.jpeg"><img src="frontier8.jpeg" alt="Description of photo 6"></a>
+    <a href="frontier9.jpeg"><img src="frontier9.jpeg" alt="Description of photo 6"></a>
+    <a href="frontier10.jpeg"><img src="frontier10.jpeg" alt="Description of photo 6"></a>
+    <a href="frontier11.jpeg"><img src="frontier11.jpeg" alt="Description of photo 6"></a>
+     <a href="frontier12.jpeg"><img src="frontier12.jpeg" alt="Description of photo 6"></a>
+     <a href="frontier13.jpeg"><img src="frontier13.jpeg" alt="Description of photo 6"></a>
   </main>
+
+  <script>
+    // Arranges the photos into rows of equal height that fill the full width,
+    // with no ragged gap at the bottom. Each photo keeps its own shape.
+    (function () {
+      var box = document.querySelector('.photos');
+      if (!box) return;
+      var links = Array.prototype.slice.call(box.querySelectorAll('a'));
+      var imgs = links.map(function (a) { return a.querySelector('img'); });
+      if (!links.length) return;
+
+      function sum(list) { return list.reduce(function (t, v) { return t + v; }, 0); }
+
+      function ratio(img) {
+        return img && img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1.5;
+      }
+
+      // Split the photos, in order, into `rows` groups so that the rows come out as close to the same height as possible
+      function partition(r, rows, W, gap) {
+        var n = r.length, pre = [0], i, j, k;
+        for (i = 0; i < n; i++) pre.push(pre[i] + r[i]);
+        var meanH = (rows * W - gap * (n - rows)) / pre[n];
+        var INF = 1e18, cost = [], cut = [];
+        for (j = 0; j <= rows; j++) {
+          cost.push([]); cut.push([]);
+          for (i = 0; i <= n; i++) { cost[j].push(INF); cut[j].push(0); }
+        }
+        cost[0][0] = 0;
+        for (j = 1; j <= rows; j++) {
+          for (i = j; i <= n; i++) {
+            for (k = j - 1; k < i; k++) {
+              var h = (W - gap * (i - k - 1)) / (pre[i] - pre[k]);
+              var c = cost[j - 1][k] + Math.pow(h - meanH, 2);
+              if (c < cost[j][i]) { cost[j][i] = c; cut[j][i] = k; }
+            }
+          }
+        }
+        var groups = [];
+        i = n;
+        for (j = rows; j >= 1; j--) { k = cut[j][i]; groups.unshift([k, i]); i = k; }
+        return groups;
+      }
+
+      function layout() {
+        var cs = getComputedStyle(box);
+        var W = Math.floor(box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+        var gap = parseFloat(cs.columnGap) || 0;
+
+        // On narrow screens the photos simply stack in one column
+        if (W < 520) {
+          links.forEach(function (a) {
+            a.classList.remove('sized');
+            a.style.width = '';
+            a.style.height = '';
+          });
+          return;
+        }
+
+        var r = imgs.map(ratio);
+        var targetH = Math.min(340, Math.max(200, W / 4));      // roughly how tall each row should be
+        var rows = Math.max(1, Math.min(r.length, Math.round(sum(r) * targetH / W)));
+
+        partition(r, rows, W, gap).forEach(function (g) {
+          var count = g[1] - g[0];
+          var avail = W - gap * (count - 1);
+          var h = avail / sum(r.slice(g[0], g[1]));
+          var used = 0;
+          for (var i = g[0]; i < g[1]; i++) {
+            var w = (i === g[1] - 1) ? avail - used : Math.floor(h * r[i]);
+            used += w;
+            links[i].classList.add('sized');
+            links[i].style.width = w + 'px';
+            links[i].style.height = Math.round(h) + 'px';
+          }
+        });
+      }
+
+      var pending = false;
+      function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () { pending = false; layout(); });
+      }
+
+      imgs.forEach(function (img) {
+        if (!img) return;
+        img.addEventListener('load', schedule);
+        img.addEventListener('error', schedule);
+      });
+      window.addEventListener('resize', schedule);
+      window.addEventListener('load', schedule);
+      layout();
+    })();
+  </script>
 
   <!-- Photo viewer: opens when a photo is clicked. Arrows (or the keyboard arrow keys) move through the album. -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
