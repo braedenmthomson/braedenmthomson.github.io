@@ -312,16 +312,6 @@
       /* To change which part of the photo stays in view, edit object-position (e.g. center top) */
       object-position: center;
       background: #1c1c1c;
-      /* Edges fade into the black page. Raise --edge for a softer, wider fade (try 4% to 16%). */
-      --edge: 8%;
-      -webkit-mask-image:
-        linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
-        linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
-        linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
-      mask-composite: intersect;
     }
 
     /* ---------- Mobile ---------- */
