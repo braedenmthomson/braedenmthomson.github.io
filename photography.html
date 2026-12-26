@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | Braeden Thomson</title>
-  <meta name="description" content="Research projects by Braeden Thomson.">
+  <title>Photography | Braeden Thomson</title>
+  <meta name="description" content="Photography albums by Braeden Thomson.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
       outline-offset: 4px;
     }
 
-    /* ---------- Top banner (same as the home page) ---------- */
+    /* ---------- Top banner (same as the other pages) ---------- */
     .banner {
       display: flex;
       justify-content: space-between;
@@ -83,7 +83,7 @@
       border-bottom-color: var(--ink);
     }
 
-    /* ---------- Photo grid ---------- */
+    /* ---------- Album grid ---------- */
     .grid {
       flex: 1;
       display: grid;
@@ -113,7 +113,7 @@
       transform: scale(1.03);
     }
 
-    /* Project title appears on hover or keyboard focus */
+    /* Album title appears on hover or keyboard focus */
     .tile .caption {
       position: absolute;
       inset: auto 0 0 0;
@@ -155,38 +155,49 @@
   <header class="banner">
     <a class="site-name" href="index.html">Braeden Thomson</a>
     <nav aria-label="Main">
-      <a href="research.html" aria-current="page">Research</a>
+      <a href="research.html">Research</a>
       <a href="writing.html">Writing</a>
-      <a href="photography.html">Photography</a>
+      <a href="photography.html" aria-current="page">Photography</a>
     </nav>
   </header>
 
   <main class="grid">
     <!--
-      To add a project: copy one <a class="tile"> block, then change:
-      1. href       -> the project's page (e.g. project-5.html)
-      2. img src    -> the photo file (e.g. project-5.jpg)
-      3. alt text   -> a short description of the photo
-      4. caption    -> the project title shown on hover
+      To add an album: copy one <a class="tile"> block, then change:
+      1. href       -> the album's page (e.g. album-7.html)
+      2. img src    -> the cover photo (e.g. album-7.jpg)
+      3. alt text   -> a short description of the cover photo
+      4. caption    -> the album title shown on hover
+      Each album page is a copy of album-1.html with your photos added.
     -->
-    <a class="tile" href="project-1.html">
-      <img src="PCFW.jpeg" alt="Photo for Project One" loading="lazy">
-      <span class="caption">Project One</span>
+    <a class="tile" href="album-1.html">
+      <img src="album-1.jpg" alt="Cover photo for Album One" loading="lazy">
+      <span class="caption">Album One</span>
     </a>
 
-    <a class="tile" href="project-2.html">
-      <img src="project-2.jpg" alt="Photo for Project Two" loading="lazy">
-      <span class="caption">Project Two</span>
+    <a class="tile" href="album-2.html">
+      <img src="album-2.jpg" alt="Cover photo for Album Two" loading="lazy">
+      <span class="caption">Album Two</span>
     </a>
 
-    <a class="tile" href="project-3.html">
-      <img src="project-3.jpg" alt="Photo for Project Three" loading="lazy">
-      <span class="caption">Project Three</span>
+    <a class="tile" href="album-3.html">
+      <img src="album-3.jpg" alt="Cover photo for Album Three" loading="lazy">
+      <span class="caption">Album Three</span>
     </a>
 
-    <a class="tile" href="project-4.html">
-      <img src="project-4.jpg" alt="Photo for Project Four" loading="lazy">
-      <span class="caption">Project Four</span>
+    <a class="tile" href="album-4.html">
+      <img src="album-4.jpg" alt="Cover photo for Album Four" loading="lazy">
+      <span class="caption">Album Four</span>
+    </a>
+
+    <a class="tile" href="album-5.html">
+      <img src="album-5.jpg" alt="Cover photo for Album Five" loading="lazy">
+      <span class="caption">Album Five</span>
+    </a>
+
+    <a class="tile" href="album-6.html">
+      <img src="album-6.jpg" alt="Cover photo for Album Six" loading="lazy">
+      <span class="caption">Album Six</span>
     </a>
   </main>
 </body>
