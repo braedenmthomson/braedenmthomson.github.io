@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontier | Photography | Braeden Thomson</title>
+  <meta name="description" content="Album One, photography by Braeden Thomson.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #ffffff;
+      --ink-muted: #a3a3a3;
+      --paper: #000000;
+      --tile-fallback: #1c1c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* ---------- Top banner (same as the other pages) ---------- */
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      padding: 1.5rem clamp(2rem, 6vw, 6rem);
+      background: var(--paper);
+    }
+
+    .site-name {
+      font-weight: 300;
+      font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .banner nav {
+      display: flex;
+      gap: clamp(1.25rem, 3vw, 3rem);
+    }
+
+    .banner nav a {
+      padding-bottom: 3px;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 1.05vw, 1.05rem);
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease;
+    }
+
+    .banner nav a:hover,
+    .banner nav a:focus-visible {
+      color: var(--ink-muted);
+    }
+
+    .banner nav a[aria-current="page"] {
+      border-bottom-color: var(--ink);
+    }
+
+    /* ---------- Album header ---------- */
+    .album-head {
+      padding: clamp(0.75rem, 2vw, 2rem) clamp(2rem, 6vw, 6rem) clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back:hover,
+    .back:focus-visible {
+      color: var(--ink);
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 300;
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .album-note {
+      max-width: 40rem;
+      margin: 1rem 0 0;
+      font-size: clamp(1rem, 1.15vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* ---------- Photos: keep each photo's own shape ---------- */
+    .photos {
+      flex: 1;
+      columns: 3 20rem;
+      column-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+      padding: 0 clamp(2rem, 6vw, 6rem) clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .photos a {
+      display: block;
+      margin: 0 0 clamp(0.75rem, 1.5vw, 1.5rem);
+      break-inside: avoid;
+      background: var(--tile-fallback);
+    }
+
+    .photos img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 800px) {
+      .banner { padding: 1.25rem 1.5rem; }
+      .album-head { padding: 0.75rem 1.5rem 1.5rem; }
+      .photos { padding: 0 1.5rem 2.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner">
+    <a class="site-name" href="index.html">Braeden Thomson</a>
+    <nav aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="writing.html">Writing</a>
+      <a href="photography.html" aria-current="page">Photography</a>
+    </nav>
+  </header>
+
+  <section class="album-head">
+    <a class="back" href="photography.html">&larr; All albums</a>
+    <h1>Frontier</h1>
+    <p class="album-note">grasslands and badlands. October 2024.</p>
+  </section>
+
+  <main class="photos">
+    <!--
+      To add a photo: copy one <a> block below, then change:
+      1. href  -> the photo file (clicking opens it full size)
+      2. src   -> the same photo file
+      3. alt   -> a short description (e.g. "Kirtland's warbler on a jack pine")
+      Tip: resize photos to about 2000 px on the long edge before uploading so the page loads quickly.
+    -->
+    <a href="album-1-01.jpg"><img src="album-1-01.jpg" alt="Description of photo 1" loading="lazy"></a>
+    <a href="album-1-02.jpg"><img src="album-1-02.jpg" alt="Description of photo 2" loading="lazy"></a>
+    <a href="album-1-03.jpg"><img src="album-1-03.jpg" alt="Description of photo 3" loading="lazy"></a>
+    <a href="album-1-04.jpg"><img src="album-1-04.jpg" alt="Description of photo 4" loading="lazy"></a>
+    <a href="album-1-05.jpg"><img src="album-1-05.jpg" alt="Description of photo 5" loading="lazy"></a>
+    <a href="album-1-06.jpg"><img src="album-1-06.jpg" alt="Description of photo 6" loading="lazy"></a>
+  </main>
+</body>
+</html>
