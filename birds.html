@@ -492,7 +492,7 @@
         clearTimeout(captionTimer);
         if (!caption.textContent) { caption.classList.remove('visible'); return; }
         caption.classList.add('visible');
-        captionTimer = setTimeout(function () { caption.classList.remove('visible'); }, 4000);
+        captionTimer = setTimeout(function () { caption.classList.remove('visible'); }, 2500);
       }
 
       function show(i) {
