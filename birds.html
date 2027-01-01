@@ -180,6 +180,11 @@
       justify-content: center;
     }
 
+    .lb-frame {
+      position: relative;
+      max-width: 100%;
+    }
+
     .lb-img {
       display: block;
       max-width: 100%;
@@ -219,6 +224,29 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+    /* Caption: fades in when a photo is first shown, fades out after 4 seconds,
+       and returns when the cursor moves over the photo */
+    .lb-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      padding: 2.5rem 1rem 0.85rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 1vw, 0.95rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      color: #fff;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .lb-caption.visible { opacity: 1; }
 
     .lb-close {
       position: absolute;
@@ -287,13 +315,14 @@
   <main class="photos">
     <!--
       To add a photo: copy one <a> block below, then change:
+      0. (optional) data-caption -> a caption shown at the bottom of the photo in the viewer; leave it out for no caption
       1. href  -> the photo file (clicking opens it full size)
       2. src   -> the same photo file
       3. alt   -> a short description (e.g. "Kirtland's warbler on a jack pine")
       Tip: resize photos to about 2000 px on the long edge before uploading so the page loads quickly.
       The rows rearrange themselves, so you can add or remove photos freely.
     -->
-    <a href="birds1.jpeg"><img src="birds1.jpeg" alt="Birds photo 1"></a>
+    <a href="birds1.jpeg" data-caption="Greater Black-backed Gull, Isles of Shoals, 2024."><img src="birds1.jpeg" alt="Birds photo 1"></a>
     <a href="birds2.jpeg"><img src="birds2.jpeg" alt="Birds photo 2"></a>
     <a href="birds3.jpeg"><img src="birds3.jpeg" alt="Birds photo 3"></a>
     <a href="birds4.jpeg"><img src="birds4.jpeg" alt="Birds photo 4"></a>
@@ -422,7 +451,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
     <figure class="lb-figure">
-      <img class="lb-img" alt="">
+      <div class="lb-frame">
+        <img class="lb-img" alt="">
+        <figcaption class="lb-caption" aria-live="polite"></figcaption>
+      </div>
     </figure>
     <button class="lb-btn lb-next" type="button" aria-label="Next photo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
@@ -438,6 +470,9 @@
 
       var img = box.querySelector('.lb-img');
       var count = box.querySelector('.lb-count');
+      var frame = box.querySelector('.lb-frame');
+      var caption = box.querySelector('.lb-caption');
+      var captionTimer = null;
       var prev = box.querySelector('.lb-prev');
       var next = box.querySelector('.lb-next');
       var close = box.querySelector('.lb-close');
@@ -452,6 +487,14 @@
         p.src = links[(i + n) % n].getAttribute('href');
       }
 
+      // Shows the caption for 4 seconds, then fades it out
+      function showCaption() {
+        clearTimeout(captionTimer);
+        if (!caption.textContent) { caption.classList.remove('visible'); return; }
+        caption.classList.add('visible');
+        captionTimer = setTimeout(function () { caption.classList.remove('visible'); }, 4000);
+      }
+
       function show(i) {
         index = (i + n) % n;           // wraps around at the first and last photo
         var a = links[index];
@@ -459,6 +502,9 @@
         img.src = a.getAttribute('href');
         img.alt = thumb ? thumb.alt : '';
         count.textContent = (index + 1) + ' / ' + n;
+        caption.textContent = a.getAttribute('data-caption') || '';
+        caption.classList.remove('visible');
+        showCaption();
         if (n > 1) { preload(index + 1); preload(index - 1); }
       }
 
@@ -471,6 +517,8 @@
       }
 
       function closeBox() {
+        clearTimeout(captionTimer);
+        caption.classList.remove('visible');
         box.hidden = true;
         img.removeAttribute('src');
         document.documentElement.style.overflow = '';
@@ -483,6 +531,10 @@
           open(i);
         });
       });
+
+      // Moving the cursor over the photo (or tapping it on a touch screen) brings the caption back for 4 seconds
+      frame.addEventListener('mousemove', showCaption);
+      frame.addEventListener('click', showCaption);
 
       prev.addEventListener('click', function () { show(index - 1); });
       next.addEventListener('click', function () { show(index + 1); });
